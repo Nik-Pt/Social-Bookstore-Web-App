@@ -1,0 +1,36 @@
+package myy803.socialbookstore.controllers;
+
+import java.util.List;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.RequestMapping;
+import myy803.socialbookstore.mappers.BookCategoryMapper;
+import myy803.socialbookstore.services.NotificationService;
+import myy803.socialbookstore.services.ProfileService;
+import myy803.socialbookstore.services.UserService;
+
+@Controller
+public class UserController {
+
+	@Autowired
+	UserService userService;
+
+	@Autowired
+	BookCategoryMapper bookCategoryMapper;
+	
+	@Autowired
+	ProfileService profileService;
+	
+	@Autowired
+	NotificationService notificationService;
+
+	@RequestMapping("/user/dashboard")
+	public String getUserMainMenu(Model model) {
+		List<String> notifications = notificationService.loadNotifications(profileService.getCurrentUsername());
+        model.addAttribute("notifications", notifications);
+        
+		return "user/dashboard";
+	}
+}
