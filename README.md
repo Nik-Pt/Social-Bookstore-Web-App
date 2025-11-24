@@ -1,4 +1,4 @@
-# 📚 Social Bookstore
+# 📚 Social Bookstore Web App
 
 A Spring Boot web application designed to facilitate a community-driven marketplace for exchanging books. Users can list books they want to give away, request books from others, and receive personalized recommendations based on their preferences.
 
